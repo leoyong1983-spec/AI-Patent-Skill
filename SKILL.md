@@ -9,6 +9,12 @@ Use this skill to turn technical material into a structured patent package for i
 
 Default to the CNPC four-pack workflow when the user mentions 中国石油、中石油、PetroChina、CNPC、职务创新成果报告、专利申报书, or the required outputs are `01 中国石油职务创新成果报告`、`02 专利申报书`、`03 技术交底书`、`04 质量审查`.
 
+For CNPC/PetroChina work, distinguish the **working case pack** from the **final deliverables**:
+
+- `00_访谈记录` is an internal working file for interviews, evidence gaps, and inventor confirmations.
+- `01`-`04` are the final four deliverables.
+- Never call the CNPC workflow a "five-pack"; it is a four-pack plus one optional/internal interview record.
+
 ## Operating Rules
 
 1. Treat patent work as a quality-controlled workflow, not a one-shot writing task.
@@ -20,6 +26,7 @@ Default to the CNPC four-pack workflow when the user mentions 中国石油、中
 7. For company template deliverables, preserve required headings and approval fields. Use "无" only when the user confirms there is no content; otherwise use "待确认" and list the missing source.
 8. Keep inventor names, applicant names, completion unit, project source, patent category, and patent level consistent across all deliverables.
 9. Use an interactive interview before final drafting when the invention point is not already fully documented. Ask focused questions in small batches, update the invention map after each answer, and only draft final deliverables after the main technical chain is stable.
+10. Do not bypass bundled scripts because of apparent mojibake in terminal output. All bundled Markdown templates and script-generated files are UTF-8. If Chinese text displays as garbled characters, treat it as a console/code-page display problem and set UTF-8 output before rechecking.
 
 ## New-Idea Thread Mode
 
@@ -52,6 +59,8 @@ For CNPC/PetroChina deliverables, load `references/cnpc_deliverables.md` and pro
 3. `03 技术交底书`
 4. `04 质量审查`
 
+`00_访谈记录` may be created during the workflow, but it is not a submitted CNPC deliverable.
+
 ## References
 
 Load only the reference needed for the current stage:
@@ -77,4 +86,4 @@ For CNPC/PetroChina four-pack work, use:
 python <path-to-skill>\scripts\new_patent_case.py --profile cnpc --case-id LH2-001 --title "一种液氢加注站低温泄放风险识别方法" --output-dir "<project>\04_outputs\patent_cases"
 ```
 
-The script creates Markdown files only. It does not create legal advice, submit filings, or contact external services.
+The CNPC profile creates a working case pack: one internal `00_访谈记录` file plus final deliverable drafts `01`-`04`. The script writes UTF-8 Markdown only. It does not create legal advice, submit filings, or contact external services.

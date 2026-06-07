@@ -1,4 +1,8 @@
-"""Create a flat patent case pack for AI Patent Skill."""
+"""Create a flat patent case pack for AI Patent Skill.
+
+For the CNPC profile, file 00 is an internal interview record. The final
+submitted deliverables are files 01-04.
+"""
 
 from __future__ import annotations
 
@@ -7,6 +11,17 @@ from datetime import date
 from pathlib import Path
 import re
 import sys
+
+
+def configure_utf8_stdio() -> None:
+    """Keep Chinese CLI output readable when the parent process expects UTF-8."""
+    for stream_name in ("stdout", "stderr"):
+        stream = getattr(sys, stream_name, None)
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8")
+            except Exception:
+                pass
 
 
 def normalize_case_id(value: str) -> str:
@@ -485,6 +500,7 @@ def make_cnpc_files(case_id: str, title: str) -> dict[str, str]:
 | 01 中国石油职务创新成果报告 | 待审查 |  |  |
 | 02 专利申报书 | 待审查 |  |  |
 | 03 技术交底书 | 待审查 |  |  |
+| 04 质量审查 | 待审查 |  |  |
 
 ## 3. 事实支撑矩阵
 
@@ -546,12 +562,22 @@ def make_cnpc_files(case_id: str, title: str) -> dict[str, str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Create patent case pack files.")
+    configure_utf8_stdio()
+    parser = argparse.ArgumentParser(
+        description="Create patent case pack files.",
+        epilog=(
+            "CNPC profile note: 00_访谈记录 is an internal working file; "
+            "01-04 are the final CNPC/PetroChina four-pack deliverables."
+        ),
+    )
     parser.add_argument(
         "--profile",
         choices=["standard", "cnpc"],
         default="standard",
-        help="Case pack profile. Use cnpc for PetroChina/CNPC four-pack deliverables.",
+        help=(
+            "Case pack profile. Use cnpc for PetroChina/CNPC four-pack "
+            "deliverables; it also creates an internal 00 interview record."
+        ),
     )
     parser.add_argument("--case-id", required=True, help="Case id, e.g. LH2-001")
     parser.add_argument("--title", required=True, help="Patent working title")

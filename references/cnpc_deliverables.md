@@ -7,6 +7,8 @@ Use this reference when the user needs outputs for 中国石油 / 中石油 / Pe
 3. `03 技术交底书`
 4. `04 质量审查`
 
+These four files are the final submitted deliverables. `00_访谈记录` is only an internal working file and must not be counted as a fifth deliverable.
+
 The structure below is distilled from user-provided reference files:
 
 - `01 中国石油职务创新成果报告.doc`
@@ -16,6 +18,14 @@ The structure below is distilled from user-provided reference files:
 ## Core Rule
 
 Draft the four-pack from source evidence, not from assumptions. Mark unsupported content as `待确认` or `AI推断，需发明人确认`. Use `无` only when the user or source material confirms no content exists.
+
+Do not call the workflow a "CNPC five-pack". The script may create five working files only because `00_访谈记录` preserves the interview trail; the CNPC deliverables remain the four files numbered `01`-`04`.
+
+## Encoding and Script Use
+
+All Markdown files in this skill are UTF-8. The `scripts/new_patent_case.py` generator writes UTF-8 Markdown with Chinese headings and should be used to initialize case packs when an output directory is available.
+
+If Chinese filenames or content appear as mojibake in a terminal, assume a console/code-page display issue first. Recheck with UTF-8 output before concluding that the template or script is corrupted. Do not handwrite replacement templates merely because a terminal printed garbled Chinese.
 
 Keep these fields consistent across all deliverables:
 

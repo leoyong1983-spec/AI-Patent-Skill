@@ -27,19 +27,21 @@ Create a standard patent case pack:
 python scripts\new_patent_case.py --case-id LH2-001 --title "一种液氢加注站低温泄放风险识别方法" --output-dir "<project>\patent_cases"
 ```
 
-Create a CNPC/PetroChina four-pack case pack:
+Create a CNPC/PetroChina case pack:
 
 ```powershell
 python scripts\new_patent_case.py --profile cnpc --case-id LH2-001 --title "一种液氢加注站低温泄放风险识别方法" --output-dir "<project>\patent_cases"
 ```
 
-The `cnpc` profile creates:
+The `cnpc` profile creates one internal working file plus four final deliverable drafts:
 
-- `00_访谈记录.md`
+- `00_访谈记录.md` - internal interview record, not a submitted deliverable
 - `01_中国石油职务创新成果报告.md`
 - `02_专利申报书.md`
 - `03_技术交底书.md`
 - `04_质量审查.md`
+
+The final submitted CNPC/PetroChina deliverables are the four files numbered `01`-`04`.
 
 ## Suggested Prompt
 
